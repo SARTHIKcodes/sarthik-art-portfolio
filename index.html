@@ -16,7 +16,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700&family=Space+Mono&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap"
         rel="stylesheet">
 
     <style>
@@ -413,6 +413,13 @@
                 document.body.classList.add('page-ready');
                 document.getElementById('home').classList.remove('scale-window-pending');
                 document.getElementById('home').classList.add('scale-window-revealed');
+                if (location.hash) {
+                    const target = document.querySelector(location.hash);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+                        revealVisiblePages();
+                    }
+                }
             }, 920);
         };
 
@@ -444,6 +451,10 @@
         window.addEventListener('scroll', revealVisiblePages, { passive: true });
         window.addEventListener('resize', revealVisiblePages);
         revealVisiblePages();
+        window.addEventListener('hashchange', revealVisiblePages);
+        requestAnimationFrame(revealVisiblePages);
+        window.setTimeout(revealVisiblePages, 300);
+        window.setTimeout(revealVisiblePages, 900);
 
         const themeToggle = document.getElementById('themeToggle');
         const updateThemeToggle = () => {
