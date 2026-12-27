@@ -26,19 +26,18 @@
             padding: 6rem 4rem 5rem 4rem;
             display: flex;
             flex-direction: column;
-            gap: 3rem;
+            gap: 2rem;
         }
 
         .contact-inner {
             display: grid;
-            grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr);
-            gap: 4rem;
+            grid-template-columns: minmax(0, 1fr);
             align-items: flex-start;
         }
 
         .contact-title {
             font-family: var(--font-heading);
-            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-size: var(--font-size-display);
             line-height: 1.05;
             margin-bottom: 3rem;
         }
@@ -58,7 +57,7 @@
 
         .contact-number {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: var(--font-size-small);
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--muted-text);
@@ -67,7 +66,7 @@
 
         .contact-label {
             font-family: var(--font-secondary);
-            font-size: 0.85rem;
+            font-size: var(--font-size-small);
             text-transform: uppercase;
             letter-spacing: 0.16em;
             color: var(--muted-text);
@@ -82,7 +81,7 @@
             border-bottom: 1px solid var(--border-color);
             padding: 0.25rem 0;
             font-family: var(--font-secondary);
-            font-size: 0.95rem;
+            font-size: var(--font-size-base);
             color: var(--text-color);
             outline: none;
         }
@@ -104,7 +103,7 @@
 
         .contact-right-title {
             font-family: var(--font-secondary);
-            font-size: 0.9rem;
+            font-size: var(--font-size-small);
             text-transform: uppercase;
             letter-spacing: 0.16em;
             color: var(--muted-text);
@@ -113,7 +112,7 @@
 
         .contact-right-heading {
             font-family: var(--font-heading);
-            font-size: 1.4rem;
+            font-size: var(--font-size-base);
             margin-bottom: 2.5rem;
         }
 
@@ -128,7 +127,7 @@
 
         .contact-link-label {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: var(--font-size-small);
             text-transform: uppercase;
             letter-spacing: 0.16em;
             color: var(--muted-text);
@@ -138,7 +137,7 @@
         .contact-link a,
         .contact-link span {
             font-family: var(--font-secondary);
-            font-size: 0.95rem;
+            font-size: var(--font-size-base);
             color: var(--text-color);
             text-decoration: none;
         }
@@ -161,7 +160,7 @@
             background: var(--text-color);
             color: #000;
             font-family: var(--font-secondary);
-            font-size: 0.8rem;
+            font-size: var(--font-size-small);
             text-transform: uppercase;
             letter-spacing: 0.16em;
             cursor: pointer;
@@ -197,10 +196,22 @@
                 margin-bottom: 2.25rem;
             }
         }
+
+        .background-footer {
+            width: 100%;
+            max-width: none;
+            min-height: min(42rem, 82vh);
+            margin: 0;
+            padding: 0;
+        }
     </style>
 </head>
 
 <body class="home-page">
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-portfolio">SARTHIK</div>
+    </div>
+
     <header class="top-bar">
         <a href="#home" class="logo-link">
             <div class="nav-items-desktop">
@@ -211,10 +222,10 @@
             </div>
         </a>
 
-        <div class="mobile-menu-btn" id="menuToggle">
+        <button class="mobile-menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
             <div class="bar"></div>
             <div class="bar"></div>
-        </div>
+        </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
@@ -239,10 +250,10 @@
     </div>
 
     <!-- Home Section -->
-    <section id="home" class="section-wrapper">
+    <section id="home" class="section-wrapper scale-window-reveal">
         <main class="container">
             <section class="hero-section">
-                <h1 class="hero-title">PORTFOLIO</h1>
+                <h1 class="hero-title reveal-text">PORTFOLIO</h1>
 
                 <div class="hero-subtitle">
                     <span>GRAPHIC DESIGNER &</span>
@@ -267,7 +278,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section-wrapper about-page">
+    <section id="about" class="section-wrapper about-page scale-window-reveal">
         <main class="about-container">
             <div class="about-grid">
                 <!-- Left Side: Polaroid -->
@@ -286,7 +297,7 @@
 
                 <!-- Right Side: Content -->
                 <div class="about-right">
-                    <h1 class="about-title">WHO I AM?</h1>
+                    <h1 class="about-title reveal-text">WHO I AM?</h1>
 
                     <div class="about-stats">
                         <div class="stat"><span>AGE:</span> 21 YEARS OLD</div>
@@ -309,10 +320,10 @@
     </section>
 
     <!-- Image Gallery Section -->
-    <section id="gallery" class="section-wrapper gallery-section">
+    <section id="gallery" class="section-wrapper gallery-section scale-window-reveal">
         <div class="gallery-container">
             <div class="gallery-header">
-                <h1 class="gallery-main-title">MY WORK GALLERY</h1>
+                <h1 class="gallery-main-title reveal-text">MY WORK GALLERY</h1>
                 <div class="gallery-arrow">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -350,42 +361,90 @@
         </div>
     </section>
 
-    <section id="contact" class="contact-section">
-        <div class="contact-inner">
-            <div class="contact-right">
-                <div class="contact-right-title">Contact</div>
-                <div class="contact-right-heading">Let's connect online</div>
-                <ul class="contact-links">
-                    <li class="contact-link">
-                        <div class="contact-link-label">LinkedIn</div>
-                        <a href="https://www.linkedin.com/in/sarthik-maity-004a68380/" target="_blank" rel="noopener">
-                            linkedin.com/in/sarthik-maity-004a68380/
-                        </a>
-                    </li>
-                    <li class="contact-link">
-                        <div class="contact-link-label">GitHub</div>
-                        <a href="https://github.com/SARTHIKcodes" target="_blank" rel="noopener">
-                            github.com/SARTHIKcodes
-                        </a>
-                    </li>
-                    <li class="contact-link">
-                        <div class="contact-link-label">Instagram</div>
-                        <a href="https://www.instagram.com/sarthik.22/" target="_blank" rel="noopener">
-                            instagram.com/sarthik.22/
-                        </a>
-                    </li>
-                    <li class="contact-link">
-                        <div class="contact-link-label">Mail</div>
-                        <a href="mailto:sarthik.maity.22.11@gmail.com">
-                            sarthik.maity.22.11@gmail.com
-                        </a>
-                    </li>
-                </ul>
-            </div>
+    <footer id="contact" class="contact-section background-footer scale-window-reveal">
+        <img class="footer-photo" src="assets/image.webp" alt="Sarthik" width="1920" height="446" loading="lazy">
+        <div class="footer-scrim"></div>
+        <div class="footer-content">
+            <p class="footer-kicker">create bold deliver better</p>
+            <h2 class="footer-name hover-name" aria-label="Sarthik">
+                <span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art2-maldini.webp')">S</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art4-ronaldo.webp')">A</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art3-sheva.webp')">R</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art6-zizu.webp')">T</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art7-kaiser.webp')">H</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art9-neymar.webp')">I</span><span class="footer-letter" tabindex="0" style="--letter-photo: url('FOOTBALL/art8-kavara.webp')">K</span>
+            </h2>
+            <nav class="footer-links" aria-label="Social links">
+                <a href="mailto:sarthik.maity.22.11@gmail.com">MAIL</a>
+                <a href="https://www.linkedin.com/in/sarthik-maity-004a68380/" target="_blank" rel="noopener">LINKEDIN</a>
+                <a href="https://github.com/SARTHIKcodes" target="_blank" rel="noopener">GITHUB</a>
+                <a href="https://www.instagram.com/sarthik.22/" target="_blank" rel="noopener">INSTAGRAM</a>
+            </nav>
         </div>
-    </section>
+    </footer>
+
+    <nav class="bottom-morph-nav" id="bottomMorphNav" aria-label="Contact navigation">
+        <button class="bottom-morph-toggle" id="bottomMorphToggle" type="button" aria-expanded="false" aria-controls="bottomMorphMenu">
+            <span>CONTACT</span>
+            <span class="bottom-morph-icon" aria-hidden="true"></span>
+        </button>
+        <div class="bottom-morph-menu" id="bottomMorphMenu">
+            <a href="mailto:sarthik.maity.22.11@gmail.com">MAIL</a>
+            <a href="https://www.linkedin.com/in/sarthik-maity-004a68380/" target="_blank" rel="noopener">LINKEDIN</a>
+            <a href="https://github.com/SARTHIKcodes" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://www.instagram.com/sarthik.22/" target="_blank" rel="noopener">INSTAGRAM</a>
+        </div>
+    </nav>
 
     <script>
+        document.querySelectorAll('.reveal-text:not(.hover-name)').forEach((element, elementIndex) => {
+            const text = element.textContent.trim();
+            element.textContent = '';
+            text.split(' ').forEach((word, index, words) => {
+                const line = document.createElement('span');
+                line.className = 'reveal-line';
+                const inner = document.createElement('span');
+                inner.textContent = word + (index < words.length - 1 ? ' ' : '');
+                inner.style.transitionDelay = `${0.12 + (elementIndex * 0.08) + (index * 0.07)}s`;
+                line.appendChild(inner);
+                element.appendChild(line);
+            });
+        });
+
+        const pageLoader = document.getElementById('pageLoader');
+        const finishLoading = () => {
+            window.setTimeout(() => {
+                pageLoader.classList.add('loaded');
+                document.body.classList.add('page-ready');
+                document.getElementById('home').classList.remove('scale-window-pending');
+                document.getElementById('home').classList.add('scale-window-revealed');
+            }, 920);
+        };
+
+        if (document.readyState === 'complete') {
+            finishLoading();
+        } else {
+            window.addEventListener('load', finishLoading, { once: true });
+        }
+
+        const scaleWindowPages = document.querySelectorAll('.scale-window-reveal');
+        scaleWindowPages.forEach((page) => {
+            if (page.id !== 'home') {
+                page.classList.add('scale-window-pending');
+            }
+        });
+
+        const revealVisiblePages = () => {
+            const viewportHeight = window.innerHeight;
+            scaleWindowPages.forEach((page) => {
+                if (page.classList.contains('scale-window-revealed')) return;
+                const rect = page.getBoundingClientRect();
+                if (rect.top < viewportHeight * 0.86 && rect.bottom > viewportHeight * 0.14) {
+                    page.classList.remove('scale-window-pending');
+                    page.classList.add('scale-window-revealed');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealVisiblePages, { passive: true });
+        window.addEventListener('resize', revealVisiblePages);
+        revealVisiblePages();
+
         const themeToggle = document.getElementById('themeToggle');
         const updateThemeToggle = () => {
             const isLight = document.documentElement.dataset.theme === 'light';
@@ -406,9 +465,11 @@
         const navLinks = document.querySelectorAll('.mobile-nav-item, .nav-link, .logo-link');
 
         menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
-            document.body.classList.toggle('no-scroll');
+            const isOpen = menuToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active', isOpen);
+            document.body.classList.toggle('no-scroll', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         });
 
         navLinks.forEach(link => {
@@ -416,7 +477,56 @@
                 menuToggle.classList.remove('active');
                 mobileMenu.classList.remove('active');
                 document.body.classList.remove('no-scroll');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Open menu');
             });
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menuToggle.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Open menu');
+                menuToggle.focus();
+            }
+        });
+
+        const bottomMorphNav = document.getElementById('bottomMorphNav');
+        const bottomMorphToggle = document.getElementById('bottomMorphToggle');
+
+        bottomMorphToggle.addEventListener('click', () => {
+            const isOpen = bottomMorphNav.classList.toggle('open');
+            bottomMorphToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        bottomMorphNav.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+                bottomMorphNav.classList.remove('open');
+                bottomMorphToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        const contactSection = document.getElementById('contact');
+        const bottomNavObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                bottomMorphNav.classList.toggle('visible', entry.isIntersecting);
+                contactSection.classList.toggle('revealed', entry.isIntersecting);
+                if (!entry.isIntersecting) {
+                    bottomMorphNav.classList.remove('open');
+                    bottomMorphToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }, { threshold: 0.18 });
+        bottomNavObserver.observe(contactSection);
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && bottomMorphNav.classList.contains('open')) {
+                bottomMorphNav.classList.remove('open');
+                bottomMorphToggle.setAttribute('aria-expanded', 'false');
+                bottomMorphToggle.focus();
+            }
         });
     </script>
 </body>
